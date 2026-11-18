@@ -60,7 +60,7 @@ jobs:
       - name: Lighthouse (production build, mobile)
         env:
           NODE_ENV: production
-          PORT: "4173"
+          PORT: "4181"
           DATABASE_URL: postgres://postgres:password@postgres:5432/poststream_development
         run: |
           npm run build

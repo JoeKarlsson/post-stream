@@ -1,8 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const DEV_URL = "http://localhost:3000";
-const PROD_URL = "http://localhost:4173";
-const DEMO_URL = "http://localhost:4174";
+const PROD_URL = "http://localhost:4181";
+const DEMO_URL = "http://localhost:4182";
 
 // Screenshot baselines only match the browser and fonts they were made with,
 // so visual tests run only inside the pinned Playwright container (CI, or
@@ -59,13 +59,13 @@ export default defineConfig({
     {
       command: "npm run dev",
       url: DEV_URL,
-      reuseExistingServer: !process.env.CI,
+      reuseExistingServer: false,
       timeout: 60_000,
     },
     {
-      command: "npm run build:demo && npx vite preview --mode demo --port 4174 --strictPort",
+      command: "npm run build:demo && npx vite preview --mode demo --port 4182 --strictPort",
       url: DEMO_URL,
-      reuseExistingServer: !process.env.CI,
+      reuseExistingServer: false,
       timeout: 120_000,
     },
     ...(runVisual
@@ -74,11 +74,11 @@ export default defineConfig({
             // The production build: Express serves the built app with the real CSP
             command: "npm run build && node server/server.js",
             url: `${PROD_URL}/health`,
-            reuseExistingServer: !process.env.CI,
+            reuseExistingServer: false,
             timeout: 120_000,
             env: {
               NODE_ENV: "production",
-              PORT: "4173",
+              PORT: "4181",
               DATABASE_URL: `postgres://postgres:password@${process.env.DB_HOST || "localhost"}:5432/poststream_development`,
               JWT_SECRET: process.env.JWT_SECRET || "visual-tests-only",
             },

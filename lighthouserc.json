@@ -4,10 +4,10 @@
       "startServerCommand": "node server/server.js",
       "startServerReadyPattern": "Listening on port",
       "url": [
-        "http://localhost:4173/",
-        "http://localhost:4173/user/johndoe131",
-        "http://localhost:4173/about",
-        "http://localhost:4173/login"
+        "http://localhost:4181/",
+        "http://localhost:4181/user/johndoe131",
+        "http://localhost:4181/about",
+        "http://localhost:4181/login"
       ],
       "numberOfRuns": 1,
       "settings": {

@@ -2,7 +2,7 @@
 // poster frame and an about-page screenshot. Usage:
 //
 //   npm run build:demo
-//   npx vite preview --mode demo --port 4174 &
+//   npx vite preview --mode demo --port 4182 &
 //   node scripts/record-demo.mjs [outDir]
 //
 // Writes poststream.webm (convert with ffmpeg), poster.png and about.png.
@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from '@playwright/test';
 
-const BASE = process.env.DEMO_URL ?? 'http://localhost:4174';
+const BASE = process.env.DEMO_URL ?? 'http://localhost:4182';
 const out = path.resolve(process.argv[2] ?? 'recording');
 fs.mkdirSync(out, { recursive: true });
 
