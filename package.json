@@ -121,6 +121,16 @@
   "overrides": {
     "sequelize": {
       "uuid": "^11.1.1"
+    },
+    "glob": "^14.0.7",
+    "mocha": {
+      "minimatch": "^11.0.10"
+    },
+    "test-exclude": {
+      "minimatch": "^11.0.10"
+    },
+    "editorconfig": {
+      "minimatch": "^11.0.10"
     }
   }
 }
