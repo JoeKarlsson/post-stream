@@ -159,7 +159,8 @@ describe('Post routes', () => {
     expect(res.text).to.match(/^# johndoe131 on PostStream/);
     expect(res.text).to.include('<johndoe131>');
     expect(res.text).to.include('spec post');
-    await request(app).get('/user/nobodyatall.txt').expect(404);
+    const missing = await request(app).get('/user/nobodyatall.txt').expect(404);
+    expect(missing.text).not.to.include('nobodyatall'); // never echo the request back
   });
 
   it('returns 404 for a post that does not exist', async () => {

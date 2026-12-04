@@ -60,8 +60,12 @@ app.use(bodyParser.urlencoded({ extended: true }));
 app.use(bodyParser.json());
 app.use(passport.initialize());
 
-// Health check endpoint
-app.get('/health', async (req, res) => {
+// Rate limits cover the API, health check and app pages (not static files), and only in production
+const noLimit = (req, res, next) => next();
+const apiLimit = isDeveloping ? noLimit : limiter;
+
+// Health check endpoint (it queries the database, so it's limited too)
+app.get('/health', apiLimit, async (req, res) => {
   try {
     // Check database connectivity
     await db.sequelize.authenticate();
@@ -85,20 +89,20 @@ app.get('/health', async (req, res) => {
   }
 });
 
-// Rate limits cover the API only (not static files), and only in production
-const noLimit = (req, res, next) => next();
-app.use('/post', isDeveloping ? noLimit : limiter, post);
+app.use('/post', apiLimit, post);
 
 // A user's posts as plain text: curl http://localhost:3000/user/janedoe343.txt
-app.get('/user/:file', async (req, res, next) => {
+app.get('/user/:file', apiLimit, async (req, res, next) => {
   const match = /^([a-zA-Z0-9]+)\.txt$/.exec(req.params.file);
   if (!match) {
     return next(); // not a .txt request: the app's own /user/:name page
   }
-  const username = match[1];
-  if (!(await db.User.count({ where: { username } }))) {
-    return res.status(404).type('text/plain').send(`no user named ${username}\n`);
+  const user = await db.User.findOne({ where: { username: match[1] }, attributes: ['username'] });
+  if (!user) {
+    return res.status(404).type('text/plain').send('no such user\n');
   }
+  // The stored username, not the request's text, goes into the response
+  const { username } = user;
   const posts = await db.Post.findAll({
     where: { userID: username },
     order: [['createdAt', 'DESC'], ['id', 'DESC']],
@@ -106,7 +110,7 @@ app.get('/user/:file', async (req, res, next) => {
   });
   res.type('text/plain').send(postsAsText(username, posts));
 });
-app.use('/auth', isDeveloping ? noLimit : limiter, isDeveloping ? noLimit : authLimiter, auth);
+app.use('/auth', apiLimit, isDeveloping ? noLimit : authLimiter, auth);
 
 // Bad input from any route (model validation) is the client's fault, not a 500
 app.use((err, req, res, next) => {
@@ -125,7 +129,7 @@ if (isDeveloping) {
   app.use('/assets', express.static(path.join(__dirname, 'dist', 'assets'), { immutable: true, maxAge: '1y' }));
   // Everything else (index.html, icons) revalidates so a new deploy shows up
   app.use(express.static(path.join(__dirname, 'dist'), { maxAge: 0 }));
-  app.get('/{*splat}', (req, res) => {
+  app.get('/{*splat}', limiter, (req, res) => {
     res.sendFile(path.join(__dirname, 'dist', 'index.html'));
   });
 }
