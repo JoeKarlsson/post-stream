@@ -92,12 +92,11 @@ app.get('/health', apiLimit, async (req, res) => {
 app.use('/post', apiLimit, post);
 
 // A user's posts as plain text: curl http://localhost:3000/user/janedoe343.txt
-app.get('/user/:file', apiLimit, async (req, res, next) => {
-  const match = /^([a-zA-Z0-9]+)\.txt$/.exec(req.params.file);
-  if (!match) {
-    return next(); // not a .txt request: the app's own /user/:name page
-  }
-  const user = await db.User.findOne({ where: { username: match[1] }, attributes: ['username'] });
+// Not a .txt request: skip to the app's own /user/:name page before the limiter counts it,
+// so a page view is counted once (by the page route), not twice
+const txtOnly = (req, res, next) => next(/^[a-zA-Z0-9]+\.txt$/.test(req.params.file) ? undefined : 'route');
+app.get('/user/:file', txtOnly, apiLimit, async (req, res) => {
+  const user = await db.User.findOne({ where: { username: req.params.file.slice(0, -'.txt'.length) }, attributes: ['username'] });
   if (!user) {
     return res.status(404).type('text/plain').send('no such user\n');
   }
