@@ -14,7 +14,7 @@ jobs:
     timeout-minutes: 30
     # The same pinned image `npm run test:visual` uses locally, so screenshot
     # baselines and browsers match exactly
-    container: mcr.microsoft.com/playwright:v1.65.0-noble
+    container: mcr.microsoft.com/playwright:v1.65.2-noble
 
     services:
       postgres:
