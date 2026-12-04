@@ -8,6 +8,13 @@ updates:
       # One PR for routine bumps instead of dozens
       minor-and-patch:
         update-types: [minor, patch]
+    # eslint-plugin-jsx-a11y 6.10 and eslint-plugin-react 7.37 accept eslint 9 at
+    # most, so eslint 10 fails npm ci. Lift once both accept 10.
+    ignore:
+      - dependency-name: eslint
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@eslint/js"
+        update-types: ["version-update:semver-major"]
     cooldown:
       default-days: 7
 
