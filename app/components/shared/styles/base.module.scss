@@ -29,6 +29,19 @@
     --page-max: 70ch;
     --page-padding: max(var(--gutter), calc((100% - var(--page-max)) / 2));
     --tap-target: 2.4rem; // WCAG 2.2 minimum target size (24px)
+    // Padding that grows a control's hit area to 44px on touch screens; zero
+    // elsewhere, so desktop looks the same. Controls clip their fill to the
+    // content box, so the drawn [ label ] doesn't grow either.
+    --tap-pad-y: 0px;
+    --tap-pad-x: 0px;
+  }
+
+  @media (pointer: coarse) {
+    :root {
+      --tap-pad-y: 1rem; // 24px line + 2 * 10px = 44px
+      // 3-letter usernames reach 44px wide, and two links split by ", " don't overlap
+      --tap-pad-x: 0.8rem;
+    }
   }
 
   *,

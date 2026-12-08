@@ -13,6 +13,9 @@
 .username {
   display: inline-block;
   line-height: var(--tap-target);
+  margin: 0 calc(-1 * var(--tap-pad-x));
+  padding: var(--tap-pad-y) var(--tap-pad-x);
+  background-clip: content-box;
   text-decoration: none;
 
   &:hover,
@@ -25,6 +28,8 @@
 .timeStamp {
   display: inline-block;
   line-height: var(--tap-target);
+  padding-block: var(--tap-pad-y); // not sideways: it is wide, and the username sits 2ch away
+  background-clip: content-box;
   color: var(--color-muted);
 }
 

@@ -2,8 +2,9 @@
 .textButton {
   display: inline-block;
   min-height: var(--tap-target); // WCAG 2.2 minimum target size
-  margin: 0;
-  padding: 0;
+  margin: 0 calc(-1 * var(--tap-pad-x));
+  padding: var(--tap-pad-y) var(--tap-pad-x);
+  background-clip: content-box;
   font: inherit;
   line-height: var(--tap-target);
   color: inherit;

@@ -19,7 +19,7 @@
   display: flex;
   gap: 1ch;
   align-items: center;
-  min-height: var(--tap-target);
+  min-height: calc(var(--tap-target) + 2 * var(--tap-pad-y));
   margin: 0;
   color: var(--color-text);
   cursor: pointer;

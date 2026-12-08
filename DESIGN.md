@@ -64,7 +64,7 @@ Copy is lowercase throughout ("create a new post", "sign in", "no comments yet")
   - No breakpoint for the wordmark: the 56-column figlet art sets `font-size: min(1.6rem, calc((100vw - 2 * var(--gutter)) / 33.6))` (`app/components/posts/allPosts/AllPosts.module.scss:7`), so it shrinks to fit the column instead of wrapping.
 - **Phone (390 px) and 320 px**: 16px gutters, the header nav wraps under the logo, the profile grid stays at 2 columns, and long words and URLs in posts and profile fields wrap (`overflow-wrap: anywhere`, `Post.module.scss:45`, `ProfileDetails.module.scss:16`). The demo build's feed, People and About pages have no sideways scroll at 320, 390 or 1440 px (checked headless, 2026-12-08).
 - **Wide (2560 px)**: header, main and footer content stay in the centered 70ch column (`--page-padding`); the header and footer bars stretch edge to edge on the page background.
-- **Touch**: `--tap-target: 2.4rem` (24px, the WCAG 2.2 AA minimum, `base.module.scss:31`) as `min-height` or `line-height` on text buttons, nav links, usernames, timestamps, reply choices and People rows. That is under the 44px Joe's other sites use; every one of those controls measured 24px tall (see Known gaps). No `(hover: hover)` or `(pointer: coarse)` rules: hover and focus share the inverted style.
+- **Touch**: every control is drawn on a 24px line (`--tap-target: 2.4rem`, the WCAG 2.2 AA minimum, `base.module.scss`) and gets a 44px hit area on touch screens only. `@media (pointer: coarse)` sets `--tap-pad-y: 1rem` and `--tap-pad-x: 0.8rem` (both `0px` otherwise, so desktop is unchanged); text buttons, header links, usernames, People and profile links take them as padding with a matching negative side margin, and the timestamp takes the vertical padding only. Each uses `background-clip: content-box`, so the inverted hover/focus fill stays the size of the text. Reply choice rows get `min-height` 44px. On a phone the rows they sit on (header nav, log lines, post actions, People list) are 44px apart. `tests/e2e/demo.spec.ts` taps out from each control's center at 390px under touch emulation and checks 44x44.
 
 ## 6. Shapes and depth
 
@@ -146,6 +146,7 @@ From the design commits (no `DECISIONS.md` exists):
 - **2026-11-06 (`d7c02f1`)**: plain-text formats are the components: IRC log lines, `> ` email quoting, `finger` profiles, `-- ` signature, man-page about. New screens should borrow a plain-text format the same way.
 - **2026-11-06 (`4faf3d3`)**: each author keeps one color everywhere, hashed from the username; posts are the biggest text on the page (20px posts, 18px replies over a 16px log line). The original purple and the headings' original letter-spacing came back after a pass "swapped out for reasons outside PostStream's own spec".
 - **2026-11-06 (`a025ce8`)**: every text color WCAG AA; "no shadows, negative tracking or uppercase buttons; one [ text button ] component"; 16px text and inputs; 24px tap targets; axe clean; no sideways scroll at 320px; dark only.
+- **2026-12-08 (Joe)**: controls get a 44 px tap target on touch screens only; desktop unchanged. Joe: "y".
 - Do keep links underlined and inverting on hover and focus, like a terminal selection.
 - Do keep single-key shortcuts switchable from the footer (WCAG 2.1.4, `shortcuts.ts`).
 - Don't add images, avatars, GIFs or video (the About page lists "no video/images/gifs" as a concept), or any visible count of likes or followers.
@@ -164,5 +165,4 @@ From the design commits (no `DECISIONS.md` exists):
 - No `DECISIONS.md`; the don'ts above are taken from commit messages, not from dated verdicts by Joe.
 - Spacing has no named scale; the list in Layout is what the stylesheets use.
 - The class `forrestGreen` (`authorColors.module.scss`, `authorColor.ts`) is spelled differently from its variable `--color-forest-green`; harmless, but search for both.
-- Tap targets are 24px (`--tap-target: 2.4rem`), not 44px: raising them changes line heights across the header, posts and People list, so it is a look change for Joe to approve, not a layout fix.
 - Visual snapshot tests (`tests/e2e/visual.spec.ts`) cover 404, about, footer, header and login, not the feed, a post or a profile.

@@ -9,5 +9,8 @@
   a {
     display: inline-block;
     line-height: var(--tap-target);
+    margin: 0 calc(-1 * var(--tap-pad-x));
+    padding: var(--tap-pad-y) var(--tap-pad-x);
+    background-clip: content-box;
   }
 }
