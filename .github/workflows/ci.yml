@@ -88,6 +88,8 @@ jobs:
             .lighthouseci/
             coverage/
           if-no-files-found: ignore
+          # .lighthouseci/ is a dot folder, which upload-artifact skips by default
+          include-hidden-files: true
 
   # Publishes the static demo to https://poststream.joekarlsson.com once every check passes
   deploy-demo:
