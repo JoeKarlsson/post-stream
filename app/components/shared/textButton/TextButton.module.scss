@@ -13,7 +13,8 @@
   border: 0;
   cursor: pointer;
 
-  &:hover,
+  // :not(:disabled) so a disabled button never gets the inverted fill
+  &:hover:not(:disabled),
   &:focus-visible {
     color: var(--color-bg);
     background-color: var(--color-text);

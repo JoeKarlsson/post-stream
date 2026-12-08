@@ -76,7 +76,7 @@ PostStream's one control style: a real `<button>` styled as underlined text, wra
 
 | Variant | Rest | Hover | Pressed | Keyboard focus | Disabled |
 |---|---|---|---|---|---|
-| Default (`post`, `reply`, `edit`, `destroy`, `follow`, `logout`, `read more`, `show more`) | Inherited text color, underline offset 0.2em, no background | Inverted: `--color-bg` text on `--color-text` background, no underline | not styled | Same inversion as hover, plus the global 2px white outline, offset 2px | `--color-muted` text, default cursor |
+| Default (`post`, `reply`, `edit`, `destroy`, `follow`, `logout`, `read more`, `show more`) | Inherited text color, underline offset 0.2em, no background | Inverted: `--color-bg` text on `--color-text` background, no underline | not styled | Same inversion as hover, plus the global 2px white outline, offset 2px | `--color-muted` text, default cursor, no hover fill (`:hover:not(:disabled)`) |
 | Inside the demo banner (`reset demo`) | `--color-bg` text on the muted banner | `--color-muted` text on `--color-bg` | not styled | Same as its hover | not used |
 
 Submit buttons change their label while working: `one sec...` (login), `loading...` (show more).
@@ -155,9 +155,7 @@ From the design commits (no `DECISIONS.md` exists):
 
 - Pressed (`:active`) state: not styled for buttons or links.
 - Input hover: not styled. Disabled inputs: not styled. Invalid inputs: only the message under the field is red; the field's border doesn't change.
-- Disabled text buttons still pick up the hover background: `.textButton:hover` and `.textButton:disabled` have equal specificity, so a hovered disabled button shows `--color-muted` text on a white background (about 2.3:1).
 - No `DECISIONS.md`; the don'ts above are taken from commit messages, not from dated verdicts by Joe.
 - Spacing has no named scale; the list in Layout is what the stylesheets use.
-- `PostList.tsx` sets `className={styles.PostList}`, which doesn't exist in `PostList.module.scss`, so it renders no class.
 - The class `forrestGreen` (`authorColors.module.scss`, `authorColor.ts`) is spelled differently from its variable `--color-forest-green`; harmless, but search for both.
 - Visual snapshot tests (`tests/e2e/visual.spec.ts`) cover 404, about, footer, header and login, not the feed, a post or a profile.
