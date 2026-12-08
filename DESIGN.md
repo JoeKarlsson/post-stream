@@ -54,13 +54,19 @@ Copy is lowercase throughout ("create a new post", "sign in", "no comments yet")
 - **Page frame**: flex column, `min-height: 100svh`, main grows so the footer sits at the bottom (`app/components/App.module.scss`).
 - **Spacing**: no scale tokens; values in use are 0.5, 1, 1.5, 2, 2.5, 3 and 4rem (5 to 40px). Block elements (`p, ul, ol, dl, form`) get `margin: 0 0 2rem`; `hr` gets `3rem 0`. Indents are in characters: lists `2ch` with `"- "` bullets, quoted replies `2ch`, man-page body `4ch`.
 - **Grids**: profile details are a `finger`-style `dl` grid, 2 columns (`max-content 1fr`), 4 columns from `min-width: 60ch` (`app/components/profile/profilePage/ProfileDetails.module.scss`). The About page's KEYS list is `6ch 1fr`.
-- **Breakpoints**: 550px (h1 size) and 60ch (profile grid). The wordmark scales with the viewport instead of a breakpoint.
 - **Header**: flex, wraps, `space-between`, logo left and `[ nav ]` right, `gap: 1rem`, nav items `gap: 0 1.5rem` (`Header.module.scss`).
-- **Phone**: 16px gutters, header nav wraps under the logo, profile grid drops to 2 columns, wordmark shrinks to fit, long words and URLs in posts wrap (`overflow-wrap: anywhere`). The commit `a025ce8` records no sideways scroll at 320px.
-- **2560px**: the column stays 70ch and centered; the bars stretch edge to edge.
-- **Tap targets**: `--tap-target: 2.4rem` (24px, WCAG 2.2 minimum) as `min-height` or `line-height` on buttons, nav links, usernames, timestamps, reply choices and People rows.
 
-## 5. Shapes and depth
+## 5. Responsive behavior
+
+- **Breakpoints**: two, both `min-width`, no container queries or JS width checks.
+  - `550px` (`app/components/shared/styles/base.module.scss:64`): h1 grows from 3.6rem to 4.8rem.
+  - `60ch` (`app/components/profile/profilePage/ProfileDetails.module.scss:24`): the profile's finger-style `dl` goes from 2 columns (`max-content 1fr`) to 4.
+  - No breakpoint for the wordmark: the 56-column figlet art sets `font-size: min(1.6rem, calc((100vw - 2 * var(--gutter)) / 33.6))` (`app/components/posts/allPosts/AllPosts.module.scss:7`), so it shrinks to fit the column instead of wrapping.
+- **Phone (390 px) and 320 px**: 16px gutters, the header nav wraps under the logo, the profile grid stays at 2 columns, and long words and URLs in posts and profile fields wrap (`overflow-wrap: anywhere`, `Post.module.scss:45`, `ProfileDetails.module.scss:16`). The demo build's feed, People and About pages have no sideways scroll at 320, 390 or 1440 px (checked headless, 2026-12-08).
+- **Wide (2560 px)**: header, main and footer content stay in the centered 70ch column (`--page-padding`); the header and footer bars stretch edge to edge on the page background.
+- **Touch**: `--tap-target: 2.4rem` (24px, the WCAG 2.2 AA minimum, `base.module.scss:31`) as `min-height` or `line-height` on text buttons, nav links, usernames, timestamps, reply choices and People rows. That is under the 44px Joe's other sites use; every one of those controls measured 24px tall (see Known gaps). No `(hover: hover)` or `(pointer: coarse)` rules: hover and focus share the inverted style.
+
+## 6. Shapes and depth
 
 - Corner radius: 0 (inputs set `border-radius: 0`; nothing else is rounded) (`base.module.scss`).
 - Borders: inputs and textareas only, `1px solid var(--color-muted)`. Fieldsets have `border: 0` (`Reply.module.scss`).
@@ -68,7 +74,7 @@ Copy is lowercase throughout ("create a new post", "sign in", "no comments yet")
 - Shadows: none, except the keyboard focus marker on a post (a `box-shadow` used as a margin cursor, see Components).
 - Depth comes only from the three dark fills: `--color-bar` (header/footer) is darker than `--color-bg`, `--color-field` is lighter.
 
-## 6. Components
+## 7. Components
 
 ### Text button, `[ label ]` (`app/components/shared/textButton/TextButton.tsx`, `TextButton.module.scss`)
 
@@ -127,11 +133,11 @@ Submit buttons change their label while working: `one sec...` (login), `loading.
 | Errors | Red text, `role="alert"`, often with `[ dismiss ]` | `base.module.scss`, `PostList.tsx` |
 | Loading | The word `loading...`; no spinner | `People.tsx`, `PostList.tsx` |
 
-## 7. Motion
+## 8. Motion
 
 None. No transitions, animations or keyframes anywhere in `app/`; hover and focus inversions are instant. `scrollIntoView({ block: "nearest" })` for j/k uses the default instant scroll (`app/components/shared/keyboard/shortcuts.ts`). With nothing animated, `prefers-reduced-motion` needs no handling. The feed checks for new posts every 15 s but shows them only when the reader clicks the notice, so nothing moves on its own.
 
-## 8. Do's and don'ts
+## 9. Do's and don'ts
 
 From the design commits (no `DECISIONS.md` exists):
 
@@ -145,17 +151,18 @@ From the design commits (no `DECISIONS.md` exists):
 - Don't add images, avatars, GIFs or video (the About page lists "no video/images/gifs" as a concept), or any visible count of likes or followers.
 - Don't add a web font, a light theme or motion.
 
-## 9. Example prompts
+## 10. Example prompts
 
 1. "Add a `[ mute ]` action to each post in PostStream: use the existing `TextButton` component so it renders `[ mute ]` as underlined Courier text that inverts to `#2a2937` on `#ffffff` on hover and focus; put it in `.actions` after `reply`; no color, no icon."
 2. "Add a settings page to PostStream laid out like a plain-text config file: lowercase h1, `--color-muted` labels above `--color-field` inputs with a 1px `#a8a8b3` border and no radius, 16px Courier New, inside the existing 70ch `.container`, and a `[ save ]` TextButton; mark it in the header nav as `[ settings ]` with the `*` current-page star."
 3. "Show a post's reply list collapsed to one muted log line per reply, `[2026-11-06 19:17] <username> agree`, username in its author color from `authorColor()`, indented 2ch with the `> ` prefix, and keep the 24px `--tap-target` line height on every link."
 
-## 10. Known gaps
+## 11. Known gaps
 
 - Pressed (`:active`) state: not styled for buttons or links.
 - Input hover: not styled. Disabled inputs: not styled. Invalid inputs: only the message under the field is red; the field's border doesn't change.
 - No `DECISIONS.md`; the don'ts above are taken from commit messages, not from dated verdicts by Joe.
 - Spacing has no named scale; the list in Layout is what the stylesheets use.
 - The class `forrestGreen` (`authorColors.module.scss`, `authorColor.ts`) is spelled differently from its variable `--color-forest-green`; harmless, but search for both.
+- Tap targets are 24px (`--tap-target: 2.4rem`), not 44px: raising them changes line heights across the header, posts and People list, so it is a look change for Joe to approve, not a layout fix.
 - Visual snapshot tests (`tests/e2e/visual.spec.ts`) cover 404, about, footer, header and login, not the feed, a post or a profile.
