@@ -7,11 +7,11 @@ import styles from "./AllPosts.module.scss";
 import { WORDMARK } from "./wordmark";
 import { checkFeed, fetchPosts, showIncoming } from "../../../slices/postSlice";
 import TextButton from "../../shared/textButton/TextButton";
+import { AppDispatch, RootState } from "../../../slices";
+import { formatTimestamp } from "../../../utils/plainText";
 
 // How often the feed looks for new posts while the tab is visible
 const CHECK_EVERY_MS = 15_000;
-import { AppDispatch, RootState } from "../../../slices";
-import { formatTimestamp } from "../../../utils/plainText";
 
 // The home page. Logged in: your feed (people you follow, plus you).
 // Logged out: what PostStream is. There's no public feed to show.

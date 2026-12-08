@@ -20,7 +20,7 @@ const PostList = ({ posts, username }: { posts: FeedPost[]; username?: string })
 
   if (posts.length === 0) {
     return (
-      <div className={styles.PostList}>
+      <div>
         {errorNotice}
         <p>{isFetching ? "loading..." : "no posts yet"}</p>
       </div>
@@ -28,7 +28,7 @@ const PostList = ({ posts, username }: { posts: FeedPost[]; username?: string })
   }
 
   return (
-    <div className={styles.PostList}>
+    <div>
       {errorNotice}
       {posts.map((post, i) => (
         <Post {...post} index={i} key={post.id} />
