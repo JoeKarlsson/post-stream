@@ -1,0 +1,5 @@
+// Holds the footer below the fold until the profile and its posts are both in,
+// so it doesn't jump into view and back out as they arrive (layout shift)
+.loading {
+  min-height: 100svh;
+}

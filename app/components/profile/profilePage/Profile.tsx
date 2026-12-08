@@ -7,6 +7,7 @@ import { AppDispatch, RootState } from "../../../slices";
 import PostList from "../../posts/postList/PostList";
 import ProfileDetails from "./ProfileDetails";
 import FollowButton from "./followButton/FollowButton";
+import styles from "./Profile.module.scss";
 
 const Profile = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -15,7 +16,7 @@ const Profile = () => {
     (state: RootState) => state.profile
   );
   const me = useSelector((state: RootState) => state.user.profile);
-  const posts = useSelector((state: RootState) => state.post.posts);
+  const { posts, isFetchingPosts } = useSelector((state: RootState) => state.post);
 
   useEffect(() => {
     dispatch(fetchProfile(userName));
@@ -24,9 +25,10 @@ const Profile = () => {
 
   const isMe = me?.username === userName;
   const isLoaded = profile?.username === userName;
+  const isLoading = !errorMessage && (!isLoaded || isFetchingPosts);
 
   return (
-    <div>
+    <div className={isLoading ? styles.loading : undefined}>
       <title>{`${userName} · PostStream`}</title>
       <h1>{userName}</h1>
 
