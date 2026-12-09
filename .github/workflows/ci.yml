@@ -98,6 +98,8 @@ jobs:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
     needs: test
     runs-on: ubuntu-latest
+    # A normal run takes about 15 seconds
+    timeout-minutes: 10
     permissions:
       pages: write
       id-token: write
