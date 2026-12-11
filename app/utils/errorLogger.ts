@@ -54,9 +54,9 @@ class ErrorLogger {
       console.groupEnd();
     }
 
-    // Send to external logging service in production
     if (import.meta.env.PROD) {
-      this.sendToExternalService(errorEntry);
+      // eslint-disable-next-line no-console
+      console.error("Production Error:", errorEntry);
     }
 
     // Store in localStorage for debugging
@@ -126,27 +126,6 @@ class ErrorLogger {
     } catch (error) {
       // eslint-disable-next-line no-console
       console.warn("Failed to store error in localStorage:", error);
-    }
-  }
-
-  /**
-   * Send error to external logging service
-   */
-  async sendToExternalService(errorEntry: unknown): Promise<void> {
-    try {
-      // Example: Send to your logging service
-      // await fetch('/api/logs', {
-      //   method: 'POST',
-      //   headers: { 'Content-Type': 'application/json' },
-      //   body: JSON.stringify(errorEntry)
-      // });
-
-      // For now, just log to console in production
-      // eslint-disable-next-line no-console
-      console.error("Production Error:", errorEntry);
-    } catch (error) {
-      // eslint-disable-next-line no-console
-      console.warn("Failed to send error to external service:", error);
     }
   }
 
