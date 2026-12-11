@@ -42,20 +42,14 @@ class ErrorLogger {
 
     // Console logging in development
     if (import.meta.env.DEV) {
-      // eslint-disable-next-line no-console
       console.group(`🚨 Error in ${source}`);
-      // eslint-disable-next-line no-console
       console.error("Error:", error);
-      // eslint-disable-next-line no-console
       console.log("Context:", context);
-      // eslint-disable-next-line no-console
       console.log("Timestamp:", errorEntry.timestamp);
-      // eslint-disable-next-line no-console
       console.groupEnd();
     }
 
     if (import.meta.env.PROD) {
-      // eslint-disable-next-line no-console
       console.error("Production Error:", errorEntry);
     }
 
@@ -124,7 +118,6 @@ class ErrorLogger {
       const trimmedErrors = existingErrors.slice(0, 50);
       localStorage.setItem("app_errors", JSON.stringify(trimmedErrors));
     } catch (error) {
-      // eslint-disable-next-line no-console
       console.warn("Failed to store error in localStorage:", error);
     }
   }

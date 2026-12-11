@@ -126,4 +126,11 @@ module.exports = [
             },
         },
     },
+    {
+        // The error logger's job is writing errors to the console.
+        files: ['app/utils/errorLogger.ts'],
+        rules: {
+            'no-console': 'off',
+        },
+    },
 ];
