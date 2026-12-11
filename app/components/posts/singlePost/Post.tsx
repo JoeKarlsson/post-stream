@@ -45,11 +45,12 @@ const LogLine = ({
       {userID}
     </Link>
     &gt;
+    {/* The space sits inside the element so no bare text node comes and goes (Chrome's page translation) */}
     {editedAt && (
-      <>
+      <span>
         {" "}
         <span title={`edited ${formatTimestamp(editedAt)}`}>(edited)</span>
-      </>
+      </span>
     )}
   </div>
 );

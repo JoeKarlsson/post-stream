@@ -8,12 +8,14 @@ import colors from "../../shared/styles/authorColors.module.scss";
 
 const UserLinks = ({ usernames }: { usernames: string[] }) =>
   usernames.length === 0 ? (
-    <>nobody yet</>
+    <span>nobody yet</span>
   ) : (
     <>
       {usernames.map((name, i) => (
         <React.Fragment key={name}>
-          {i > 0 && ", "}
+          {/* In its own element: Chrome's page translation swaps bare text nodes for <font>,
+              and React then can't remove a comma it no longer finds (removeChild crash) */}
+          {i > 0 && <span>, </span>}
           <Link to={`/user/${name}`}>{name}</Link>
         </React.Fragment>
       ))}
